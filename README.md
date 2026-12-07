@@ -12,7 +12,7 @@ Locate or provide NVIDIA TensorRT Edge-LLM C++ libraries.
 #### Debian / Ubuntu (`apt`)
 ```bash
 sudo apt-get update
-sudo apt-get install -y perl cpanminus pkg-config gcc g++ make libalien-build-perl
+sudo apt-get install -y perl cpanminus pkg-config gcc g++ make libalien-build-perl libcrypt-dev
 ```
 
 #### RHEL / Rocky Linux / Fedora (`dnf`)

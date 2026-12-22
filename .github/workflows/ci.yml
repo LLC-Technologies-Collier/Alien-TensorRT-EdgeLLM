@@ -1,0 +1,22 @@
+name: perl
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.40'
+      - name: Syntax & POD check
+        run: |
+          cpanm Alien::Build::MM Test::Pod
+          perl -Ilib -c $(find lib -name '*.pm')
+          perl -MTest::Pod -e 'all_pod_files_ok()'

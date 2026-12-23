@@ -89,6 +89,7 @@ share {
     push @trt_args, '-DTRT_PACKAGE_DIR=' . Alien::TensorRT->dist_dir;
   }
 
+  my $jobs = $ENV{ALIEN_BUILD_JOBS} || ($ENV{AUTOMATED_TESTING} ? 1 : 2);
   build [
     [
       '%{cmake}',
@@ -97,7 +98,7 @@ share {
       @trt_args,
       '%{.install.extract}',
     ],
-    [ '%{cmake}', '--build', '.', '--parallel' ],
+    [ '%{cmake}', '--build', '.', '--parallel', $jobs ],
     [ '%{cmake}', '--install', '.' ],
   ];
 
